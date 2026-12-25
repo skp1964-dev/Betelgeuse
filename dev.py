@@ -497,6 +497,8 @@ def configure_build(args, *, fresh: bool = False) -> Path:
         "-DLLAMA_USE_PREBUILT_UI=OFF",
         "-DLLAMA_BUILD_UI=OFF",
         "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DCMAKE_INSTALL_RPATH=$ORIGIN;$ORIGIN/../lib",
+        "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON",
     ]
     if ccache:
         cmd.extend(
